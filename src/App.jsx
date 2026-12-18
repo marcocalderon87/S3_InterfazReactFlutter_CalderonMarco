@@ -1,8 +1,11 @@
+import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router";
 
 import Navbar from "./components/Navbar";
 import Inicio from "./pages/Inicio";
-import Tareas from "./pages/Tareas";
+
+// Cargar la pantalla cuando se necesite.
+const Tareas = lazy(() => import("./pages/Tareas"));
 
 function App() {
 
@@ -10,31 +13,37 @@ function App() {
         <>
             <Navbar />
 
-            <main>
+            <main id="contenido" tabIndex={-1}>
 
-                <Routes>
+                <Suspense fallback={
+                    <p role="status">Cargando pantalla...</p>
+                }>
 
-                    <Route
-                        path="/"
-                        element={<Inicio />}
-                    />
+                    <Routes>
 
-                    <Route
-                        path="/tareas"
-                        element={<Tareas />}
-                    />
+                        <Route
+                            path="/"
+                            element={<Inicio />}
+                        />
 
-                    <Route
-                        path="*"
-                        element={<p>Página no encontrada.</p>}
-                    />
+                        <Route
+                            path="/tareas"
+                            element={<Tareas />}
+                        />
 
-                </Routes>
+                        <Route
+                            path="*"
+                            element={<p>Página no encontrada.</p>}
+                        />
+
+                    </Routes>
+
+                </Suspense>
 
             </main>
 
             <footer>
-                Universidad Fidélitas - Proyecto S3
+                Universidad Fidélitas - Proyecto final
             </footer>
         </>
     );
