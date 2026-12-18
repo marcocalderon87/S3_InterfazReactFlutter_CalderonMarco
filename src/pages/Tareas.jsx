@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 
 import Tarjeta from "../components/Tarjeta";
 import Tarea from "../components/Tarea";
@@ -62,9 +62,12 @@ function Tareas() {
     }
 
     // Calcular los contadores.
-    const total = tareas.length;
+const total = tareas.length;
 
-    const completadas = tareas.reduce((cantidad, tarea) => {
+// Calcular las completadas cuando cambien las tareas.
+const completadas = useMemo(() => {
+    console.count("Calculo de completadas");
+    return tareas.reduce((cantidad, tarea) => {
 
         return tarea.completed
             ? cantidad + 1
@@ -72,7 +75,9 @@ function Tareas() {
 
     }, 0);
 
-    const pendientes = total - completadas;
+}, [tareas]);
+
+const pendientes = total - completadas;
 
     // Filtrar las tareas.
     const tareasFiltradas = tareas.filter(tarea => {
