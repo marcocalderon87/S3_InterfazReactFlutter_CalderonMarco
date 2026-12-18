@@ -5,7 +5,11 @@ function Navbar() {
     return (
         <header>
 
-            <h1>TaskFlow S3</h1>
+            <a href="#contenido" className="saltar">
+                Ir al contenido principal
+            </a>
+
+            <h1>TaskFlow S4</h1>
 
             <p>Gestión y consulta de tareas</p>
 

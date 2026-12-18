@@ -5,7 +5,7 @@ function Inicio() {
     return (
         <section className="bienvenida">
 
-            <h2>Bienvenido a TaskFlow S3</h2>
+            <h2>Bienvenido a TaskFlow S4</h2>
 
             <p>
                 Esta aplicación permite consultar tareas
