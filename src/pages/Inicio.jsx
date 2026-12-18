@@ -14,9 +14,9 @@ function Inicio() {
             </p>
 
             <p>
-                Proyecto desarrollado con React para
-                aplicar los conocimientos adquiridos
-                durante el curso.
+                Proyecto final desarrollado con React para
+                aplicar los conocimientos de consumo de APIs,
+                buenas prácticas, optimización y despliegue.
             </p>
 
             <Link to="/tareas" className="boton">
