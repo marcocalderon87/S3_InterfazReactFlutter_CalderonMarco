@@ -1,106 +1,120 @@
-* TaskFlow S3 - Interfaz funcional con React
+* TaskFlow S4 - Proyecto final
 
-** Descripción
+** Descripción del proyecto
 
-TaskFlow S3 es una aplicación web que permite consultar tareas desde una API externa, mostrar su información y filtrarlas según su estado.
+TaskFlow S4 es una aplicación web desarrollada con React que permite consultar tareas desde una API externa, visualizar su información y filtrarlas según su estado.
 
-El proyecto cuenta con una pantalla principal y una pantalla de tareas, utilizando los conocimientos estudiados sobre React, componentes, estado y consumo de APIs.
+Para este proyecto se utilizó como base la aplicación desarrollada durante la semana 3, incorporando mejoras relacionadas con las buenas prácticas, optimización, accesibilidad y pruebas automatizadas.
 
 ** Tecnologías utilizadas
 
 React
 JavaScript
-JSX
-HTML5
-CSS3
+HTML5 y CSS3
 Vite
 React Router
 Fetch API
-Git y GitHub
+Vitest
+React Testing Library
+GitHub
+Netlify
 
 ** API utilizada
 
 Nombre: JSONPlaceholder.
 URL base:
-https://jsonplaceholder.typicode.com/
-Endpoint utilizado:
 https://jsonplaceholder.typicode.com/users/1/todos
 
-** Instalación y ejecución
+** Requisitos
+
+Node.js y npm.
+Visual Studio Code u otro editor de código.
+Navegador web.
+Conexión a Internet.
+
+** Instalación y ejecución local
 
 1- Descargar el repositorio.
 2- Abrir la carpeta del proyecto en Visual Studio Code.
-3- Tener instalado Node.js y npm.
+3- Abrir la terminal.
 4- Ejecutar el comando npm install.
 5- Ejecutar el comando npm run dev.
 6- Abrir la dirección que aparece en la terminal.
 Se requiere conexión a Internet para consultar los datos de la API.
 
+** Uso de la aplicación
+
+Desde la pantalla Inicio se puede ingresar a Mis tareas, consultar los datos de la API, revisar los contadores y filtrar las tareas pendientes o completadas.
+También se puede utilizar el botón Actualizar tareas para realizar una nueva consulta.
+
 ** Estructura del proyecto
 
-main.jsx: inicio de la aplicación React.
-App.jsx: integración de los componentes y las rutas.
 components: componentes reutilizables.
-pages: pantallas de Inicio y Mis tareas.
-services: funciones para consultar la API.
-App.css: diseño y estilos responsivos.
+pages: pantallas de la aplicación.
+services: comunicación con la API.
+tests: pruebas automatizadas.
+App.jsx: organización de componentes y rutas.
+App.css: estilos y diseño responsivo.
+main.jsx: inicio de React.
 
-** Navegación
+** Mejoras de la versión final
 
-La aplicación utiliza React Router para navegar entre la pantalla de Inicio y la pantalla de Mis tareas sin recargar completamente la página.
+Optimización del cálculo de las tareas completadas.
+Carga de componentes cuando se necesitan.
+Mejoras de SEO y accesibilidad.
+Incorporación de pruebas automatizadas.
+Preparación de las rutas para el despliegue.
 
-** Manejo del estado
+** Pruebas automatizadas
 
-Se utiliza useState para guardar las tareas, el filtro seleccionado, los estados de carga, los errores y el control de actualización de los datos.
+Para realizar las pruebas se utiliza el siguiente comando:
+npm test
+Resultados obtenidos:
+Total de pruebas: 7
+Pruebas aprobadas: 11
+Pruebas fallidas: 0
 
-También se utiliza useEffect para consultar la API cuando se ingresa a la pantalla de tareas o se solicita una actualización.
+** Construcción de la aplicación
 
-** Integración de la API
+Para generar la versión de producción se utiliza:
+npm run build
+La carpeta generada es dist.
 
-La aplicación utiliza Fetch y async/await para consultar las tareas de JSONPlaceholder.
+** Comparación de versiones
 
-Los datos recibidos se procesan mediante filter, map y reduce para mostrar el listado y calcular los contadores.
+Versión original: main.
+Versión mejorada: despliegue-final.
+Enlace de comparación: https://github.com/marcocalderon87/S3_InterfazReactFlutter_CalderonMarco/compare/main...despliegue-final
 
-** Decisiones técnicas
+** Despliegue
 
-Se seleccionó React porque permite continuar utilizando JavaScript y los conocimientos estudiados durante las semanas anteriores.
-
-Se utiliza Fetch porque no necesita una librería adicional para realizar las consultas a la API.
-
-La aplicación se divide en componentes y páginas para facilitar la organización del código y su mantenimiento.
-
-** Pruebas de funcionamiento
-
-Realicé diferentes pruebas para comprobar el funcionamiento de la aplicación. Verifiqué que la navegación entre las dos páginas funcionara correctamente, que los datos se cargaran desde la API y que los filtros y contadores mostraran la información correspondiente. También revisé el manejo de errores y la adaptación de la interfaz a diferentes tamaños de pantalla. Todas las pruebas realizadas funcionaron correctamente y se obtuvieron los resultados esperados.
-
-** Reflexión personal
-
-Durante el desarrollo de este proyecto aprendí a utilizar React, crear componentes reutilizables, manejar props y estados, consumir información desde una API y realizar la navegación entre páginas. Una de las principales dificultades fue comprender cómo organizar y conectar los componentes, ya que es una forma diferente de trabajar con JavaScript. Sin embargo, realizando el proyecto paso a paso y haciendo diferentes pruebas, logré comprender mejor su funcionamiento y completar la aplicación correctamente.
+Plataforma utilizada: Netlify.
+Enlace público: https://taskflow-s4-calderonmarco.netlify.app/
 
 ** Referencias
 
 *** Material de estudio de la universidad
 
-Universidad Fidélitas. Material de estudio de los módulos 2, 3 y 4 de JavaScript Avanzado y Frameworks Frontend.
+Universidad Fidélitas. Material de estudio de JavaScript Avanzado y Frameworks Frontend de los módulos 2, 3 y 4.
 
-Fernández Casado, P. E. (2023). Creación de componentes en JavaScript: curso práctico (1.ª ed.). RA-MA Editorial. Capítulo 11.
-
-Santana Roldán, C. (2020). Ejercicios prácticos con React. Marcombo. Capítulo 2: creación de componentes, organización de aplicaciones, estilos CSS, uso de props, manejo del estado local y componentes funcionales.
+Gómez Delgado, J. (2023). El desarrollo web desde el entorno cliente: Una visión Full Stack Developer. ESIC Editorial.
 
 *** Documentación técnica
 
-React. Documentación oficial.
-https://es.react.dev/learn
-
-React Router. Documentación oficial.
-https://reactrouter.com/
-
-Vite. Documentación oficial.
-https://vite.dev/guide/
-
-JSONPlaceholder. Documentación de la API.
-https://jsonplaceholder.typicode.com/guide/
+React: https://es.react.dev/learn
+Vite: https://vite.dev/guide/
+Vitest: https://vitest.dev/guide/
+React Testing Library: https://testing-library.com/
+JSONPlaceholder: https://jsonplaceholder.typicode.com/
+Netlify: https://docs.netlify.com/
 
 ** Autor
 
 Marco Calderón Fonseca.
+
+** Video de presentación
+
+En el siguiente video se muestra el funcionamiento
+de TaskFlow S4, las mejoras realizadas, las pruebas
+automatizadas y la publicación final en Netlify.
+https://drive.google.com/file/d/1y4JwQKDOhSJgWt9ipIKO1JXiO_eNJjwJ/view?usp=sharing
